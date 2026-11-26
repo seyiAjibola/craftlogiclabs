@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Craft Logic Labs Limited | Practical Technology &amp; Digital Products</title>
+  <meta name="description" content="Craft Logic Labs Limited is a Nigerian product-led technology company and venture builder turning complex problems into practical technology. Home of NoWahala AI and Traddr." />
+  <meta name="keywords" content="Craft Logic Labs Limited, CraftLogicLabs.ng, Nigerian technology company, NoWahala AI, Traddr, AI business operations, digital ledger, software engineering Nigeria" />
+  <meta name="author" content="Craft Logic Labs Limited" />
+  <link rel="canonical" href="https://CraftLogicLabs.ng" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://CraftLogicLabs.ng" />
+  <meta property="og:title" content="Craft Logic Labs Limited — We turn complex problems into practical technology." />
+  <meta property="og:description" content="A Nigerian technology venture builder and product development company building NoWahala AI and Traddr." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#080A0D',
+              900: '#0E1217',
+              850: '#131820',
+              800: '#19202B',
+              700: '#242E3D',
+            },
+            warmwhite: '#F5F4F0',
+            muted: '#9AA5B4',
+            nowahala: {
+              DEFAULT: '#10D85B',
+              dark: '#0B9E42',
+            },
+            traddr: {
+              green: '#146B43',
+              amber: '#D9822B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #080A0D;
+      color: #F5F4F0;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural grid background */
+    .bg-grid-pattern {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Scroll reveal states */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080A0D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #242E3D;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #36455B;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-warmwhite selection:text-obsidian-950">
+
+  <!-- Sticky Header -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-white/[0.06] bg-obsidian-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-24 flex items-center justify-between">
+      <!-- Horizontal CraftLogic Labs Logo (Larger, Crisp) -->
+      <a href="#home" class="flex items-center focus:outline-none group" aria-label="Craft Logic Labs Home">
+        <img
+          src="assets/craftlogic-labs-logo.png"
+          alt="CraftLogic Labs — Ideas. Innovations. Growth"
+          class="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-9 text-sm font-medium text-muted" aria-label="Primary Navigation">
+        <a href="#about" class="hover:text-warmwhite transition-colors">About</a>
+        <a href="#products" class="hover:text-warmwhite transition-colors">Products</a>
+        <a href="#capabilities" class="hover:text-warmwhite transition-colors">Capabilities</a>
+        <a href="#contact" class="hover:text-warmwhite transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden lg:flex items-center gap-4">
+        <a href="#products" class="px-4 py-2.5 text-sm font-medium text-warmwhite/90 hover:text-warmwhite transition-colors">
+          Our Ventures
+        </a>
+        <a href="#contact" class="px-5 py-2.5 rounded-lg bg-warmwhite text-obsidian-950 text-sm font-semibold hover:bg-white transition-all shadow-sm">
+          Partner With Us
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-warmwhite hover:bg-obsidian-800 border border-white/10 focus:outline-none"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+      >
+        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Animated Mobile Menu Drawer -->
+    <div
+      id="mobile-menu"
+      class="lg:hidden max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-obsidian-900 border-b border-white/[0.08]"
+    >
+      <div class="px-6 pt-4 pb-8 space-y-4">
+        <a href="#home" class="mobile-link block py-2 text-base font-medium text-warmwhite hover:text-nowahala transition-colors">Home</a>
+        <a href="#about" class="mobile-link block py-2 text-base font-medium text-warmwhite hover:text-nowahala transition-colors">About</a>
+        <a href="#products" class="mobile-link block py-2 text-base font-medium text-warmwhite hover:text-nowahala transition-colors">Products</a>
+        <a href="#capabilities" class="mobile-link block py-2 text-base font-medium text-warmwhite hover:text-nowahala transition-colors">Capabilities</a>
+        <a href="#contact" class="mobile-link block py-2 text-base font-medium text-warmwhite hover:text-nowahala transition-colors">Contact</a>
+        <div class="pt-3 border-t border-white/10 flex flex-col gap-3">
+          <a href="#products" class="mobile-link w-full text-center py-3 rounded-lg border border-white/15 text-sm font-semibold text-warmwhite">
+            Explore Products
+          </a>
+          <a href="#contact" class="mobile-link w-full text-center py-3 rounded-lg bg-warmwhite text-obsidian-950 text-sm font-semibold">
+            Start a Conversation
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative pt-36 pb-24 lg:pt-44 lg:pb-32 bg-grid-pattern border-b border-white/[0.06] overflow-hidden">
+      <!-- Subtle Ambient Geometric Glows -->
+      <div class="pointer-events-none absolute -top-24 right-1/4 w-[460px] h-[460px] rounded-full bg-nowahala/[0.05] blur-[120px]"></div>
+      <div class="pointer-events-none absolute bottom-0 left-10 w-[380px] h-[380px] rounded-full bg-traddr-green/[0.08] blur-[110px]"></div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Content -->
+          <div class="lg:col-span-7 space-y-8">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-obsidian-850 border border-white/10 text-xs font-medium tracking-wide text-muted uppercase">
+              <span class="w-2 h-2 rounded-full bg-nowahala"></span>
+              Product-Led Technology Company &bull; Lagos, Nigeria
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-warmwhite leading-[1.08]">
+              We turn complex problems into <span class="text-transparent bg-clip-text bg-gradient-to-r from-warmwhite via-warmwhite to-nowahala">practical technology.</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-muted leading-relaxed max-w-2xl font-normal">
+              <strong class="text-warmwhite font-semibold">Craft Logic Labs Limited</strong> conceives, builds, owns, and operates software products, AI systems, and digital platforms engineered for everyday commercial realities.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <a href="#products" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-warmwhite text-obsidian-950 font-semibold text-sm sm:text-base hover:bg-white transition-all shadow-lg shadow-black/30">
+                Explore Our Products
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-warmwhite border border-white/12 font-semibold text-sm sm:text-base transition-all">
+                Partnerships &amp; Enquiries
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Geometric Architectural Visual -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl bg-obsidian-900/90 border border-white/10 p-6 sm:p-8 shadow-2xl">
+              <div class="flex items-center justify-between pb-5 mb-6 border-b border-white/[0.08]">
+                <span class="text-xs font-mono uppercase tracking-widest text-muted">Venture Architecture</span>
+                <span class="text-xs font-mono text-warmwhite/70">CraftLogicLabs.ng</span>
+              </div>
+
+              <!-- Geometric SVG Structure -->
+              <div class="my-4 flex justify-center">
+                <svg viewBox="0 0 360 220" class="w-full max-w-sm h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Isometric structural planes -->
+                  <polygon points="180,16 320,86 180,156 40,86" stroke="rgba(245,244,240,0.22)" stroke-width="1.2" fill="rgba(255,255,255,0.02)" />
+                  <polygon points="180,48 286,101 180,154 74,101" stroke="rgba(16,216,91,0.45)" stroke-width="1.2" fill="rgba(16,216,91,0.04)" />
+                  <polygon points="180,80 252,116 180,152 108,116" stroke="rgba(217,130,43,0.5)" stroke-width="1.2" fill="rgba(20,107,67,0.08)" />
+                  <!-- Vertical connectors -->
+                  <line x1="180" y1="16" x2="180" y2="204" stroke="rgba(245,244,240,0.14)" stroke-dasharray="4 4" />
+                  <line x1="40" y1="86" x2="40" y2="146" stroke="rgba(245,244,240,0.15)" />
+                  <line x1="320" y1="86" x2="320" y2="146" stroke="rgba(245,244,240,0.15)" />
+                  <polyline points="40,146 180,206 320,146" stroke="rgba(245,244,240,0.22)" stroke-width="1.2" />
+                  <!-- Nodes -->
+                  <circle cx="180" cy="16" r="4" fill="#F5F4F0" />
+                  <circle cx="286" cy="101" r="4.5" fill="#10D85B" />
+                  <circle cx="108" cy="116" r="4.5" fill="#D9822B" />
+                  <circle cx="180" cy="206" r="4" fill="#F5F4F0" />
+                </svg>
+              </div>
+
+              <!-- Portfolio Pillars -->
+              <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/[0.08]">
+                <div class="p-3.5 rounded-xl bg-obsidian-850 border border-nowahala/25">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="w-2 h-2 rounded-full bg-nowahala"></span>
+                    <span class="text-xs font-semibold text-warmwhite">NoWahala AI</span>
+                  </div>
+                  <p class="text-[11px] text-muted">Live AI Operations Platform</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-obsidian-850 border border-traddr-amber/30">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="w-2 h-2 rounded-full bg-traddr-amber"></span>
+                    <span class="text-xs font-semibold text-warmwhite">Traddr</span>
+                  </div>
+                  <p class="text-[11px] text-muted">Upcoming Digital Ledger</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section id="about" class="py-24 lg:py-32 border-b border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-start reveal">
+          <div class="lg:col-span-5 space-y-5">
+            <p class="text-xs font-mono uppercase tracking-widest text-nowahala">About Craft Logic Labs</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-warmwhite leading-tight">
+              A product-led technology studio built for enduring utility.
+            </h2>
+            <p class="text-muted text-base leading-relaxed">
+              Incorporated in Nigeria as a private company limited by shares, <strong class="text-warmwhite font-medium">Craft Logic Labs Limited</strong> operates as a technology venture studio, venture builder, and software development company.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+            <div class="p-7 rounded-2xl bg-obsidian-900 border border-white/[0.08] space-y-3">
+              <div class="w-10 h-10 rounded-lg bg-obsidian-800 border border-white/10 flex items-center justify-center text-warmwhite font-display font-bold">
+                01
+              </div>
+              <h3 class="font-display text-xl font-semibold text-warmwhite">Conceive &amp; Incubate</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                We identify recurring operational bottlenecks across businesses and informal commerce, designing focused software products from first principles.
+              </p>
+            </div>
+
+            <div class="p-7 rounded-2xl bg-obsidian-900 border border-white/[0.08] space-y-3">
+              <div class="w-10 h-10 rounded-lg bg-obsidian-800 border border-white/10 flex items-center justify-center text-warmwhite font-display font-bold">
+                02
+              </div>
+              <h3 class="font-display text-xl font-semibold text-warmwhite">Build &amp; Own</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Rather than operating as a traditional agency, we engineer, own, and continuously refine proprietary platforms with distinct identities.
+              </p>
+            </div>
+
+            <div class="p-7 rounded-2xl bg-obsidian-900 border border-white/[0.08] space-y-3">
+              <div class="w-10 h-10 rounded-lg bg-obsidian-800 border border-white/10 flex items-center justify-center text-warmwhite font-display font-bold">
+                03
+              </div>
+              <h3 class="font-display text-xl font-semibold text-warmwhite">Practical Intelligence</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                We apply artificial intelligence, natural-language workflows, and automation only where they remove friction and save real operational hours.
+              </p>
+            </div>
+
+            <div class="p-7 rounded-2xl bg-obsidian-900 border border-white/[0.08] space-y-3">
+              <div class="w-10 h-10 rounded-lg bg-obsidian-800 border border-white/10 flex items-center justify-center text-warmwhite font-display font-bold">
+                04
+              </div>
+              <h3 class="font-display text-xl font-semibold text-warmwhite">Launch &amp; Scale</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                From early validation to commercial rollout and strategic partnerships, we build resilient systems structured to grow alongside our users.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRODUCTS PORTFOLIO SECTION -->
+    <section id="products" class="py-24 lg:py-32 bg-obsidian-900/50 border-b border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="max-w-3xl mb-16 space-y-4 reveal">
+          <p class="text-xs font-mono uppercase tracking-widest text-muted">Product Portfolio</p>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-warmwhite">
+            Ventures engineered by Craft Logic Labs.
+          </h2>
+          <p class="text-muted text-base sm:text-lg leading-relaxed">
+            Each product in our portfolio carries its own dedicated brand identity while sharing our engineering discipline and commitment to practical software.
+          </p>
+        </div>
+
+        <div class="space-y-12">
+          <!-- PRODUCT 1: NoWahala AI -->
+          <article class="reveal rounded-3xl bg-obsidian-900 border border-nowahala/25 hover:border-nowahala/50 transition-all duration-300 overflow-hidden shadow-2xl">
+            <div class="p-7 sm:p-10 lg:p-12">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/[0.08]">
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-nowahala/15 text-nowahala text-xs font-semibold tracking-wide">
+                      <span class="w-1.5 h-1.5 rounded-full bg-nowahala"></span>
+                      Live Product
+                    </span>
+                    <span class="text-xs font-medium text-muted">A Product of Craft Logic Labs Limited</span>
+                  </div>
+
+                  <!-- Locked NoWahala AI Logo -->
+                  <div class="pt-1">
+                    <img
+                      src="assets/nowahala-ai-logo.png"
+                      alt="NoWahala AI — Your Business. Your AI Staff."
+                      class="h-14 sm:h-16 w-auto object-contain"
+                    />
+                  </div>
+
+                  <p class="text-lg font-display font-medium text-nowahala">
+                    &ldquo;Your Business. Your AI Staff.&rdquo;
+                  </p>
+                  <p class="text-muted text-base max-w-3xl leading-relaxed">
+                    An AI-powered business operations platform built to help service businesses manage customer enquiries, bookings, appointments, orders, and everyday team operations seamlessly.
+                  </p>
+                </div>
+
+                <div class="shrink-0">
+                  <a
+                    href="https://nowahalaai.com.ng"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-nowahala text-obsidian-950 font-semibold text-sm hover:bg-nowahala/90 transition-all shadow-lg shadow-nowahala/15"
+                  >
+                    Visit NoWahala AI
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 6 Core Capabilities Grid for NoWahala AI -->
+              <div class="pt-8">
+                <h3 class="text-xs font-mono uppercase tracking-widest text-muted mb-6">Core Platform Capabilities</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div class="p-5 rounded-2xl bg-obsidian-850/90 border border-white/[0.07] hover:border-nowahala/35 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-2">
+                      <span class="w-2 h-2 rounded-full bg-nowahala"></span>
+                      <h4 class="font-display font-semibold text-warmwhite text-base">AI Receptionist</h4>
+                    </div>
+                    <p class="text-sm text-muted">Customer enquiries and bookings handled automatically around the clock.</p>
+                  </div>
+
+                  <div class="p-5 rounded-2xl bg-obsidian-850/90 border border-white/[0.07] hover:border-nowahala/35 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-2">
+                      <span class="w-2 h-2 rounded-full bg-nowahala"></span>
+                      <h4 class="font-display font-semibold text-warmwhite text-base">Appointments</h4>
+                    </div>
+                    <p class="text-sm text-muted">Scheduling and reminders that keep clients and staff aligned.</p>
+                  </div>
+
+                  <div class="p-5 rounded-2xl bg-obsidian-850/90 border border-white/[0.07] hover:border-nowahala/35 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-2">
+                      <span class="w-2 h-2 rounded-full bg-nowahala"></span>
+                      <h4 class="font-display font-semibold text-warmwhite text-base">CRM</h4>
+                    </div>
+                    <p class="text-sm text-muted">Structured customer relationships and interaction histories in one workspace.</p>
+                  </div>
+
+                  <div class="p-5 rounded-2xl bg-obsidian-850/90 border border-white/[0.07] hover:border-nowahala/35 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-2">
+                      <span class="w-2 h-2 rounded-full bg-nowahala"></span>
+                      <h4 class="font-display font-semibold text-warmwhite text-base">Orders</h4>
+                    </div>
+                    <p class="text-sm text-muted">Order creation and management from initial request to fulfillment.</p>
+                  </div>
+
+                  <div class="p-5 rounded-2xl bg-obsidian-850/90 border border-white/[0.07] hover:border-nowahala/35 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-2">
+                      <span class="w-2 h-2 rounded-full bg-nowahala"></span>
+                      <h4 class="font-display font-semibold text-warmwhite text-base">WhatsApp</h4>
+                    </div>
+                    <p class="text-sm text-muted">Customer conversations managed right where your clients already message.</p>
+                  </div>
+
+                  <div class="p-5 rounded-2xl bg-obsidian-850/90 border border-white/[0.07] hover:border-nowahala/35 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-2">
+                      <span class="w-2 h-2 rounded-full bg-nowahala"></span>
+                      <h4 class="font-display font-semibold text-warmwhite text-base">Team Management</h4>
+                    </div>
+                    <p class="text-sm text-muted">Staff coordination and role-based access control across operations.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 2: Traddr (In Development) -->
+          <article class="reveal rounded-3xl bg-obsidian-900 border border-traddr-amber/30 hover:border-traddr-amber/55 transition-all duration-300 overflow-hidden shadow-2xl">
+            <div class="p-7 sm:p-10 lg:p-12">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/[0.08]">
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-traddr-amber/15 text-traddr-amber text-xs font-semibold tracking-wide">
+                      <span class="w-1.5 h-1.5 rounded-full bg-traddr-amber animate-pulse"></span>
+                      In Development &bull; Upcoming Venture
+                    </span>
+                    <span class="text-xs font-medium text-muted">A Product of Craft Logic Labs Limited</span>
+                  </div>
+
+                  <!-- Locked Traddr Logo -->
+                  <div class="pt-1">
+                    <img
+                      src="assets/traddr-logo.png"
+                      alt="Traddr — Digital Ledger & Business Record Solution"
+                      class="h-14 sm:h-16 w-auto object-contain"
+                    />
+                  </div>
+
+                  <p class="text-muted text-base max-w-3xl leading-relaxed">
+                    An upcoming digital ledger and business record solution designed to help informal traders and small businesses manage transactions, track credit, and build reliable business histories through simple conversational workflows.
+                  </p>
+                </div>
+
+                <div class="shrink-0">
+                  <a
+                    href="#contact"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-traddr-green/25 hover:bg-traddr-green/40 text-warmwhite border border-traddr-green/60 font-semibold text-sm transition-all"
+                  >
+                    Register Partnership Interest
+                  </a>
+                </div>
+              </div>
+
+              <!-- 6 Traddr Pillars -->
+              <div class="pt-8">
+                <h3 class="text-xs font-mono uppercase tracking-widest text-muted mb-6">Product Scope &amp; Roadmap</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  <!-- 1. Conversational AI Business Management -->
+                  <div class="p-6 rounded-2xl bg-obsidian-850/90 border border-white/[0.07] space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-mono font-semibold text-traddr-amber">01</span>
+                      <span class="w-2 h-2 rounded-full bg-traddr-green"></span>
+                    </div>
+                    <h4 class="font-display font-semibold text-warmwhite text-base">Conversational AI Business Management</h4>
+                    <ul class="space-y-1.5 text-sm text-muted">
+                      <li>&bull; Natural-language business interaction</li>
+                      <li>&bull; Record sales through chat</li>
+                      <li>&bull; Record business expenses</li>
+                      <li>&bull; Track customer debts and payments</li>
+                      <li>&bull; Transaction confirmations &amp; follow-up questions</li>
+                    </ul>
+                  </div>
+
+                  <!-- 2. Sales & Financial Tracking -->
+                  <div class="p-6 rounded-2xl bg-obsidian-850/90 border border-white/[0.07] space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-mono font-semibold text-traddr-amber">02</span>
+                      <span class="w-2 h-2 rounded-full bg-traddr-green"></span>
+                    </div>
+                    <h4 class="font-display font-semibold text-warmwhite text-base">Sales &amp; Financial Tracking</h4>
+                    <ul class="space-y-1.5 text-sm text-muted">
+                      <li>&bull; Automatic sales tracking</li>
+                      <li>&bull; Expense tracking</li>
+                      <li>&bull; Profit calculation</li>
+                      <li>&bull; Sales and business performance reports</li>
+                      <li>&bull; Daily business summaries</li>
+                    </ul>
+                  </div>
+
+                  <!-- 3. Customer & Debt Management -->
+                  <div class="p-6 rounded-2xl bg-obsidian-850/90 border border-white/[0.07] space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-mono font-semibold text-traddr-amber">03</span>
+                      <span class="w-2 h-2 rounded-full bg-traddr-green"></span>
+                    </div>
+                    <h4 class="font-display font-semibold text-warmwhite text-base">Customer &amp; Debt Management</h4>
+                    <ul class="space-y-1.5 text-sm text-muted">
+                      <li>&bull; Customer records</li>
+                      <li>&bull; Track credit sales and outstanding debts</li>
+                      <li>&bull; Record debt repayments</li>
+                      <li>&bull; Monitor customer transaction history</li>
+                    </ul>
+                  </div>
+
+                  <!-- 4. Invoicing & Documentation -->
+                  <div class="p-6 rounded-2xl bg-obsidian-850/90 border border-white/[0.07] space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-mono font-semibold text-traddr-amber">04</span>
+                      <span class="w-2 h-2 rounded-full bg-traddr-green"></span>
+                    </div>
+                    <h4 class="font-display font-semibold text-warmwhite text-base">Invoicing &amp; Documentation</h4>
+                    <ul class="space-y-1.5 text-sm text-muted">
+                      <li>&bull; Generate PDF invoices through WhatsApp</li>
+                      <li>&bull; Share invoices with customers</li>
+                      <li>&bull; Maintain digital transaction records</li>
+                    </ul>
+                  </div>
+
+                  <!-- 5. Accessibility & Ease of Use -->
+                  <div class="p-6 rounded-2xl bg-obsidian-850/90 border border-white/[0.07] space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-mono font-semibold text-traddr-amber">05</span>
+                      <span class="w-2 h-2 rounded-full bg-traddr-green"></span>
+                    </div>
+                    <h4 class="font-display font-semibold text-warmwhite text-base">Accessibility &amp; Ease of Use</h4>
+                    <ul class="space-y-1.5 text-sm text-muted">
+                      <li>&bull; Conversational interface instead of complicated forms</li>
+                      <li>&bull; Simple English and Nigerian Pidgin support</li>
+                      <li>&bull; Designed for traders with limited digital literacy</li>
+                      <li>&bull; WhatsApp-based interaction, with a PWA direction for broader access</li>
+                    </ul>
+                  </div>
+
+                  <!-- 6. Future Capabilities -->
+                  <div class="p-6 rounded-2xl bg-obsidian-850/90 border border-traddr-amber/25 space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-mono font-semibold text-traddr-amber">06 &bull; ROADMAP</span>
+                      <span class="w-2 h-2 rounded-full bg-traddr-amber"></span>
+                    </div>
+                    <h4 class="font-display font-semibold text-warmwhite text-base">Future Capabilities</h4>
+                    <ul class="space-y-1.5 text-sm text-muted">
+                      <li>&bull; Voice-based business recording</li>
+                      <li>&bull; Receipt and transaction capture through images</li>
+                      <li>&bull; Business insights and analytics</li>
+                      <li>&bull; Connections to suppliers and distributors</li>
+                      <li>&bull; Access to partner-led financial services &amp; business opportunities</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CAPABILITIES SECTION -->
+    <section id="capabilities" class="py-24 lg:py-32 border-b border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="max-w-3xl mb-16 space-y-4 reveal">
+          <p class="text-xs font-mono uppercase tracking-widest text-nowahala">Core Capabilities</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-warmwhite">
+            Technical depth across our venture &amp; engineering work.
+          </h2>
+          <p class="text-muted text-base leading-relaxed">
+            Grounded in our corporate mandate, we combine product ownership with specialized engineering, AI implementation, and strategic venture advisory.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+          <div class="p-7 rounded-2xl bg-obsidian-900 border border-white/[0.08] hover:border-white/20 transition-all space-y-3">
+            <h3 class="font-display text-xl font-semibold text-warmwhite">Software Engineering</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Full-lifecycle web, mobile, and cloud application engineering designed for high reliability, clean architecture, and scalable growth.
+            </p>
+          </div>
+
+          <div class="p-7 rounded-2xl bg-obsidian-900 border border-white/[0.08] hover:border-white/20 transition-all space-y-3">
+            <h3 class="font-display text-xl font-semibold text-warmwhite">AI Solutions</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Practical artificial intelligence systems, conversational assistants, and natural-language interfaces tailored to real commercial workflows.
+            </p>
+          </div>
+
+          <div class="p-7 rounded-2xl bg-obsidian-900 border border-white/[0.08] hover:border-white/20 transition-all space-y-3">
+            <h3 class="font-display text-xl font-semibold text-warmwhite">Workflow Automation</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              End-to-end business process automation connecting customer messaging, scheduling, CRM records, invoicing, and daily reporting.
+            </p>
+          </div>
+
+          <div class="p-7 rounded-2xl bg-obsidian-900 border border-white/[0.08] hover:border-white/20 transition-all space-y-3">
+            <h3 class="font-display text-xl font-semibold text-warmwhite">Digital Products &amp; Venture Building</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Conception, incubation, product development, and commercialization of proprietary digital platforms and technology ventures.
+            </p>
+          </div>
+
+          <div class="p-7 rounded-2xl bg-obsidian-900 border border-white/[0.08] hover:border-white/20 transition-all space-y-3 md:col-span-2 lg:col-span-2">
+            <h3 class="font-display text-xl font-semibold text-warmwhite">Technology Consulting &amp; Strategy</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Systems analysis, technology integration, technical advisory, and implementation support for startups, enterprises, and partner organizations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT SECTION -->
+    <section id="contact" class="py-24 lg:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid lg:grid-cols-12 gap-12 reveal">
+          <!-- Left Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <p class="text-xs font-mono uppercase tracking-widest text-muted">Contact &amp; Partnerships</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-warmwhite leading-tight">
+              Let&rsquo;s discuss ventures, partnerships, or technology.
+            </h2>
+            <p class="text-muted text-base leading-relaxed">
+              Reach out to <strong class="text-warmwhite font-medium">Craft Logic Labs Limited</strong> for business enquiries, ecosystem collaborations, or strategic discussions around our products.
+            </p>
+
+            <div class="space-y-4 pt-2">
+              <div class="p-4 rounded-xl bg-obsidian-900 border border-white/[0.08]">
+                <p class="text-xs uppercase tracking-wider text-muted mb-1">General Enquiries</p>
+                <a href="mailto:hello@craftlogiclabs.ng" class="text-warmwhite font-medium hover:text-nowahala transition-colors">
+                  hello@craftlogiclabs.ng
+                </a>
+              </div>
+
+              <div class="p-4 rounded-xl bg-obsidian-900 border border-white/[0.08]">
+                <p class="text-xs uppercase tracking-wider text-muted mb-1">Partnerships &amp; Ventures</p>
+                <a href="mailto:partnerships@craftlogiclabs.ng" class="text-warmwhite font-medium hover:text-nowahala transition-colors">
+                  partnerships@craftlogiclabs.ng
+                </a>
+              </div>
+
+              <div class="p-4 rounded-xl bg-obsidian-900 border border-white/[0.08]">
+                <p class="text-xs uppercase tracking-wider text-muted mb-1">Registered Jurisdiction</p>
+                <p class="text-warmwhite font-medium">Lagos, Federal Republic of Nigeria</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="p-7 sm:p-10 rounded-3xl bg-obsidian-900 border border-white/[0.08] space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block text-xs font-medium uppercase tracking-wider text-muted mb-2">Full Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="Your name"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-850 border border-white/10 text-warmwhite placeholder-muted/50 text-sm focus:outline-none focus:border-warmwhite transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-medium uppercase tracking-wider text-muted mb-2">Email Address</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="you@company.com"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-850 border border-white/10 text-warmwhite placeholder-muted/50 text-sm focus:outline-none focus:border-warmwhite transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="topic" class="block text-xs font-medium uppercase tracking-wider text-muted mb-2">Enquiry Type</label>
+                <select
+                  id="topic"
+                  name="topic"
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian-850 border border-white/10 text-warmwhite text-sm focus:outline-none focus:border-warmwhite transition-colors"
+                >
+                  <option value="General Business Enquiry">General Business Enquiry</option>
+                  <option value="Venture & Strategic Partnership">Venture &amp; Strategic Partnership</option>
+                  <option value="NoWahala AI Enquiry">NoWahala AI Enquiry</option>
+                  <option value="Traddr Early Partner / Collaboration">Traddr Early Partner / Collaboration</option>
+                  <option value="Technology Consulting">Technology Consulting</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-medium uppercase tracking-wider text-muted mb-2">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Tell us briefly about your enquiry or collaboration idea..."
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian-850 border border-white/10 text-warmwhite placeholder-muted/50 text-sm focus:outline-none focus:border-warmwhite transition-colors"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-warmwhite text-obsidian-950 font-semibold text-sm hover:bg-white transition-all shadow-md"
+              >
+                Send Message
+              </button>
+              <p id="form-feedback" class="text-xs text-nowahala hidden pt-1">
+                Opening your email client to send your message to Craft Logic Labs Limited...
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="bg-obsidian-950 border-t border-white/[0.08] py-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/[0.08]">
+        <!-- Brand Column with Larger Horizontal Logo -->
+        <div class="lg:col-span-5 space-y-4">
+          <a href="#home" class="inline-block" aria-label="Craft Logic Labs Home">
+            <img
+              src="assets/craftlogic-labs-logo.png"
+              alt="CraftLogic Labs — Ideas. Innovations. Growth"
+              class="h-14 sm:h-16 w-auto object-contain"
+            />
+          </a>
+          <p class="text-sm text-muted max-w-sm leading-relaxed">
+            Craft Logic Labs Limited is a Nigerian product-led technology company turning complex problems into practical technology.
+          </p>
+          <p class="text-xs text-muted/80">Lagos, Nigeria &bull; CraftLogicLabs.ng</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="text-xs font-mono uppercase tracking-widest text-warmwhite">Company</h3>
+          <ul class="space-y-2.5 text-sm text-muted">
+            <li><a href="#home" class="hover:text-warmwhite transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-warmwhite transition-colors">About</a></li>
+            <li><a href="#products" class="hover:text-warmwhite transition-colors">Products</a></li>
+            <li><a href="#capabilities" class="hover:text-warmwhite transition-colors">Capabilities</a></li>
+            <li><a href="#contact" class="hover:text-warmwhite transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Products & Contact -->
+        <div class="lg:col-span-4 space-y-3">
+          <h3 class="text-xs font-mono uppercase tracking-widest text-warmwhite">Products &amp; Contact</h3>
+          <ul class="space-y-2.5 text-sm text-muted">
+            <li>
+              <a href="https://nowahalaai.com.ng" target="_blank" rel="noopener noreferrer" class="hover:text-nowahala transition-colors">
+                NoWahala AI (nowahalaai.com.ng) &nearr;
+              </a>
+            </li>
+            <li>
+              <a href="#products" class="hover:text-traddr-amber transition-colors">
+                Traddr (In Development)
+              </a>
+            </li>
+            <li>
+              <a href="mailto:hello@craftlogiclabs.ng" class="hover:text-warmwhite transition-colors">
+                hello@craftlogiclabs.ng
+              </a>
+            </li>
+            <li>
+              <a href="mailto:partnerships@craftlogiclabs.ng" class="hover:text-warmwhite transition-colors">
+                partnerships@craftlogiclabs.ng
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+        <p>&copy; <span id="year"></span> Craft Logic Labs Limited. All rights reserved.</p>
+        <p>Registered in the Federal Republic of Nigeria.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll-to-Top Button (Appears after scrolling down) -->
+  <button
+    id="scroll-top-btn"
+    type="button"
+    aria-label="Scroll back to top"
+    class="fixed bottom-6 right-6 z-40 p-3.5 rounded-full bg-obsidian-800/95 hover:bg-warmwhite text-warmwhite hover:text-obsidian-950 border border-white/15 shadow-xl backdrop-blur-md opacity-0 translate-y-4 pointer-events-none transition-all duration-300 focus:outline-none"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    let menuOpen = false;
+
+    function toggleMenu(forceClose = false) {
+      menuOpen = forceClose ? false : !menuOpen;
+      menuBtn.setAttribute('aria-expanded', String(menuOpen));
+      if (menuOpen) {
+        mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.style.maxHeight = '0px';
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    }
+
+    menuBtn.addEventListener('click', () => toggleMenu());
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => toggleMenu(true));
+    });
+
+    // Scroll-to-Top Button Visibility & Smooth Scroll
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 360) {
+        scrollTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        scrollTopBtn.classList.add('opacity-100', 'translate-y-0');
+      } else {
+        scrollTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        scrollTopBtn.classList.remove('opacity-100', 'translate-y-0');
+      }
+    }, { passive: true });
+
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // IntersectionObserver for subtle scroll reveals
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Static Mailto Enquiry Handler
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const topic = document.getElementById('topic').value;
+      const message = document.getElementById('message').value.trim();
+
+      const recipient = topic.includes('Partnership') ? 'partnerships@craftlogiclabs.ng' : 'hello@craftlogiclabs.ng';
+      const subject = encodeURIComponent(`[${topic}] Enquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}
+Email: ${email}
+Enquiry Type: ${topic}
+
+Message:
+${message}`);
+
+      formFeedback.classList.remove('hidden');
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
